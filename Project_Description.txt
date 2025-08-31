@@ -1,0 +1,87 @@
+Public Health Data Visualizer - Project Description
+==================================================
+
+Overview
+--------
+The Public Health Data Visualizer is an interactive web application designed to analyze, visualize, and predict trends in public health data for Mexico. The project integrates data engineering, machine learning, and cloud technologies to provide actionable insights into substance-related deaths and suicide risk indicators across Mexican states.
+
+This neural network, based on data describing the population as male or female, resident in a certain state, and the different types of substance abuse, is able to predict the possibility of mental health problems.
+
+* self-harm with risk of suicide,
+* self-harm without risk of suicide,
+* suicidal ideation,
+* suicide attempt.
+
+I obtained the data from the National Institute of Geography and Statistics. The data is a database of the number of deaths due to substance abuse and, on the other hand, the number of requests for health care for different types of mental health problems.
+
+I was interested in cross-referencing information and developing a predictive model that would allow us to identify and prevent health risks based on historical data on deaths and substance abuse at the state and national levels.
+
+The tools used were Gemini, Copilot, Azure blob storage, VS Code, Python, Pandas, Streamlit, and PowerShell.
+
+I wrote very little code; the vast majority was developed using Gemini or Copilot.
+
+At first, I considered using Azure to set up the model, create the model, and train it with Azure ML. The AI ​​gave me all the instructions to do it, but in the end, the instructions weren't very precise.
+
+Finally, and only for this demo, I chose to perform the exercise locally, but the roadmap is designed to be released on Azure.
+
+Some challenges I faced were that it became necessary to be very specific when describing to the AI ​​the tasks I wanted it to perform.
+
+The solution installs the necessary dependencies, runs an ETL for data cleansing and transformation, runs and trains the neural network, saves the model, and runs predictions based on that model.
+
+Key Features
+------------
+- **Interactive Dashboard:** Built with Streamlit, the dashboard allows users to explore health data, filter by year and state, and visualize key metrics and trends.
+- **ETL Pipelines:** Automated Python scripts extract, clean, and merge datasets, ensuring high-quality data for analysis and modeling.
+- **Machine Learning Predictions:** A neural network model predicts suicide risk indicators based on demographic and substance abuse data, providing valuable forecasts for public health planning.
+- **Proactive Alert System:** The dashboard includes an alert system that detects statistical anomalies and highlights potential risks in real time.
+- **Cloud Integration:** Data files can be uploaded and managed in Azure Blob Storage, enabling scalable and secure data handling.
+- **Automation:** PowerShell scripts automate environment setup, ETL execution, model training, and prediction demonstration, streamlining the workflow for users and developers.
+
+Architecture
+------------
+1. **Data Layer:**
+   - CSV datasets: `defunciones_uso_sustancias.csv` (substance-related deaths), `salud_mental_suicidio.csv` (mental health and suicide attempts).
+2. **ETL Layer:**
+   - `etl_defunciones.py`: Cleans and transforms death data.
+   - `etl_merge_data.py`: Merges death and mental health datasets.
+   - `run_etl.ps1`: Automates ETL steps.
+3. **Model Layer:**
+   - `neural_network.py`: Trains a neural network to predict suicide risk indicators.
+   - `predict.py`: Demonstrates predictions with multiple sample cases, including substance abuse profiles.
+4. **Web Layer:**
+   - `app.py`: Streamlit dashboard for interactive visualization and alerting.
+5. **Cloud Layer:**
+   - `uploadfiles.py`: Uploads datasets to Azure Blob Storage.
+   - `.env`: Stores environment variables for secure cloud access.
+6. **Automation Layer:**
+   - `setup.ps1`: Installs all required dependencies.
+   - `run.ps1`: Runs setup, ETL, model training, and prediction in sequence.
+
+Usage
+-----
+- Clone the repository and set up a Python environment.
+- Configure the `.env` file with your Azure Blob Storage credentials.
+- Run `run.ps1` to execute the full pipeline: setup, ETL, model training, and prediction.
+- Launch the dashboard with `streamlit run src/app.py` to explore data, trends, and alerts interactively.
+
+Example Prediction Output
+------------------------
+- The prediction script demonstrates the model using multiple sample cases, each with a detailed substance abuse profile.
+- For each case, the model outputs predicted values for self-harm, suicidal ideation, and suicide attempts, helping identify high-risk scenarios.
+
+Roadmap
+-------
+- Integrate advanced machine learning models (e.g., time series, clustering).
+- Add geospatial analysis and interactive maps.
+- Modularize code for maintainability and scalability.
+- Implement comprehensive testing and CI/CD pipelines.
+- Enhance cloud scalability and data security.
+
+Contribution & License
+----------------------
+- The project is open source under the MIT License.
+- Contributions are welcome via GitHub pull requests.
+
+Contact
+-------
+For questions or collaboration, contact the project owner: rafaelceballos-at-simpattech
